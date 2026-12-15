@@ -1,6 +1,6 @@
 /* Alami — 📍 services proches : une rue tunisienne la nuit, une enseigne au néon par service, du plus proche au plus loin.
    Recherche : la même que Farhoum (applications de Kieda + 3 serveurs OpenStreetMap interrogés en même temps).
-   Secours si rien ne répond : lieux-tunisie.json (© contributeurs OpenStreetMap, ODbL).
+   En même temps : lieux-tunisie.json (© contributeurs OpenStreetMap, ODbL ; compléments Overture Maps, CDLA-Permissive-2.0).
    Ouverte par le bouton « Services proches » (comme les autres rubriques). Tant qu'elle est ouverte, elle suit la personne qui bouge ;
    dès qu'on la quitte, plus de GPS ni de recherche. */
 (function () {
@@ -8,10 +8,10 @@
   var box = document.getElementById('servProches'); if (!box) return;
   var lang = String((window.AalamiLang && AalamiLang.info && AalamiLang.info.c) || document.documentElement.lang || 'fr').slice(0, 2);
   var S = {
-    fr: { t: 'Services proches', tap: 'Touche une enseigne', wait: 'Je cherche autour de toi…', gps: 'Autorise la position pour trouver les services proches.', net: 'Recherche impossible pour le moment. Réessaie.', none: 'Rien trouvé à moins de 18 km', go: 'Y aller', call: 'Appeler', h: 'Horaires non vérifiés', again: 'Actualiser', at: 'à {d}, {w}', dir: ['au nord', 'au nord-est', 'à l’est', 'au sud-est', 'au sud', 'au sud-ouest', 'à l’ouest', 'au nord-ouest'], m: ' m', km: ' km' },
-    ar: { t: 'خدمات قريبة', tap: 'المس لافتة', wait: 'أبحث حولك…', gps: 'اسمح بالموقع لإيجاد الخدمات القريبة.', net: 'تعذّر البحث الآن. أعد المحاولة.', none: 'لا شيء على أقل من 18 كم', go: 'اذهب', call: 'اتصل', h: 'أوقات العمل غير مؤكدة', again: 'تحديث', at: 'على بعد {d}، {w}', dir: ['شمالاً', 'شمال شرق', 'شرقاً', 'جنوب شرق', 'جنوباً', 'جنوب غرب', 'غرباً', 'شمال غرب'], m: ' م', km: ' كم' },
-    en: { t: 'Nearby services', tap: 'Tap a sign', wait: 'Searching around you…', gps: 'Allow location to find nearby services.', net: 'Search unavailable right now. Try again.', none: 'Nothing found within 18 km', go: 'Directions', call: 'Call', h: 'Opening hours not checked', again: 'Refresh', at: '{d} away, {w}', dir: ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], m: ' m', km: ' km' },
-    zh: { t: '附近服务', tap: '点一个招牌', wait: '正在搜索附近…', gps: '请允许定位以查找附近服务。', net: '暂时无法搜索，请重试。', none: '18 公里内没有找到', go: '前往', call: '拨打', h: '营业时间未核实', again: '刷新', at: '{d}，{w}', dir: ['北', '东北', '东', '东南', '南', '西南', '西', '西北'], m: ' 米', km: ' 公里' }
+    fr: { t: 'Services proches', tap: 'Touche une enseigne', wait: 'Je cherche autour de toi…', gps: 'Autorise la position pour trouver les services proches.', net: 'Recherche impossible pour le moment. Réessaie.', none: 'Rien trouvé à moins de 100 km', go: 'Y aller', call: 'Appeler', menu: 'Menu', all: 'Tous les menus', no: 'Menu indisponible pour le moment.', oth: 'Autres', cl: 'Fermer', mp: 'Menu le plus proche : ', x: 'Position à confirmer : appelle avant d’y aller', h: 'Horaires non vérifiés', again: 'Actualiser', at: 'à {d}, {w}', dir: ['au nord', 'au nord-est', 'à l’est', 'au sud-est', 'au sud', 'au sud-ouest', 'à l’ouest', 'au nord-ouest'], m: ' m', km: ' km' },
+    ar: { t: 'خدمات قريبة', tap: 'المس لافتة', wait: 'أبحث حولك…', gps: 'اسمح بالموقع لإيجاد الخدمات القريبة.', net: 'تعذّر البحث الآن. أعد المحاولة.', none: 'لا شيء على أقل من 100 كم', go: 'اذهب', call: 'اتصل', menu: 'القائمة', all: 'كل القوائم', no: 'القائمة غير متوفرة حاليًا.', oth: 'أخرى', cl: 'إغلاق', mp: 'أقرب قائمة طعام: ', x: 'الموقع غير مؤكد: اتصل قبل الذهاب', h: 'أوقات العمل غير مؤكدة', again: 'تحديث', at: 'على بعد {d}، {w}', dir: ['شمالاً', 'شمال شرق', 'شرقاً', 'جنوب شرق', 'جنوباً', 'جنوب غرب', 'غرباً', 'شمال غرب'], m: ' م', km: ' كم' },
+    en: { t: 'Nearby services', tap: 'Tap a sign', wait: 'Searching around you…', gps: 'Allow location to find nearby services.', net: 'Search unavailable right now. Try again.', none: 'Nothing found within 100 km', go: 'Directions', call: 'Call', menu: 'Menu', all: 'All menus', no: 'Menu unavailable right now.', oth: 'Other', cl: 'Close', mp: 'Nearest menu: ', x: 'Location to confirm: call before going', h: 'Opening hours not checked', again: 'Refresh', at: '{d} away, {w}', dir: ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], m: ' m', km: ' km' },
+    zh: { t: '附近服务', tap: '点一个招牌', wait: '正在搜索附近…', gps: '请允许定位以查找附近服务。', net: '暂时无法搜索，请重试。', none: '100 公里内没有找到', go: '前往', call: '拨打', menu: '菜单', all: '全部菜单', no: '暂无菜单。', oth: '其他', cl: '关闭', mp: '最近的菜单：', x: '位置待确认：请先致电', h: '营业时间未核实', again: '刷新', at: '{d}，{w}', dir: ['北', '东北', '东', '东南', '南', '西南', '西', '西北'], m: ' 米', km: ' 公里' }
   }, L = S[lang] ? lang : 'fr', t = S[L];
   var I = {
 pharmacie:'M16.5 4.300A8.800 8.800 0 1 0 16.500 19.700A8.600 8.600 0 0 1 16.500 4.300z',hopital:'M4 3h16v18H4zM9 8v8M15 8v8M9 12h6',dentiste:'M7 3c2 0 3 1 5 1s3-1 5-1c3 0 4 3 3 7-1 3-1.500 4-2 7-.4 3-1 4-2 4-1.500 0-1.500-6-4-6s-2.500 6-4 6c-1 0-1.600-1-2-4-.5-3-1-4-2-7C3 6 4 3 7 3z',
@@ -38,15 +38,15 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
   st.textContent = '#servProches{border-radius:14px;overflow:hidden;background:#0a1740;color:#fff;border:1.5px solid #d9b45a;margin:0 0 14px;scroll-margin-top:calc(var(--hh,58px) + 12px)}#servProches[hidden]{display:none}@media(max-width:900px){#servProches{scroll-margin-top:calc(var(--hh,58px) + 70px)}}#servProches .sv-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px 6px;min-height:44px}#servProches h2{margin:0;font-size:18px;color:#f6dc97}#servProches .sv-h button{min-height:36px;background:none;border:1px solid #d9b45a88;border-radius:9px;color:#f6dc97;font:700 13.5px system-ui,sans-serif;padding:4px 11px;cursor:pointer}#servProches .sv-h small{color:#cdd6f5;font-size:14px}'
     + '#svRue{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;direction:ltr;-webkit-overflow-scrolling:touch}#svRue::-webkit-scrollbar{display:none}#svRue svg{display:block;height:220px;width:auto;max-width:none}#svRue .b{cursor:pointer;outline:none}#svRue .neon{fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#svRue .b:focus-visible .cad,#svRue .b.on .cad{stroke:#ffe9b0;stroke-width:2.5}#svRue .b.no{opacity:.45}'
     + '#svRue.neuf .ens{animation:svAl 2.1s var(--d) 1 both}@keyframes svAl{0%,18%,26%,48%,56%{opacity:.12}20%,24%,50%,54%,62%,100%{opacity:1}}#svRue .b.on .ens{animation:svBat 1.1s 3}@keyframes svBat{50%{opacity:.35}}#svRue.cherche .ens{animation:svBat 1.4s infinite}'
-    + '#svInfo{display:flex;align-items:center;gap:10px;padding:11px 14px 12px;border-top:1px solid #d9b45a66;flex-wrap:wrap}#svInfo[hidden]{display:none}#svInfo div{flex:1 1 190px;min-width:0}#svInfo span{display:flex;gap:8px;flex:0 0 auto}#svInfo b{display:block;font-size:17px;color:#fff}#svInfo small{display:block;font-size:14px;line-height:1.45;color:#cdd6f5}#svInfo a{display:flex;align-items:center;min-height:46px;border-radius:11px;padding:0 15px;white-space:nowrap;font-weight:800;font-size:15.500px;text-decoration:none;background:linear-gradient(#f6dc97,#c9982f);color:#1b1404}#svInfo a.tel{background:none;border:1.5px solid #f6dc97;color:#f6dc97}'
+    + '#svInfo{display:flex;align-items:center;gap:10px;padding:11px 14px 12px;border-top:1px solid #d9b45a66;flex-wrap:wrap}#svInfo[hidden]{display:none}#svInfo div{flex:1 1 190px;min-width:0}#svInfo span{display:flex;gap:8px;flex:0 1 auto;flex-wrap:wrap}#svInfo .menu{min-height:46px;border:0;border-radius:11px;padding:0 17px;font:800 15.5px system-ui,sans-serif;background:#1a8a43;color:#fff;cursor:pointer}#svInfo .mp{flex:1 1 100%;min-height:44px;padding:8px 12px;border:1px solid #d9b45a88;border-radius:11px;background:none;color:#f6dc97;font:700 14.5px system-ui,sans-serif;text-align:start;cursor:pointer}#servProches .sv-h .sv-i{border:0;padding:4px 8px;min-width:36px;opacity:.65;font-weight:400}#svInfo b{display:block;font-size:17px;color:#fff}#svInfo small{display:block;font-size:14px;line-height:1.45;color:#cdd6f5}#svInfo a{display:flex;align-items:center;min-height:46px;border-radius:11px;padding:0 15px;white-space:nowrap;font-weight:800;font-size:15.500px;text-decoration:none;background:linear-gradient(#f6dc97,#c9982f);color:#1b1404}#svInfo a.tel{background:none;border:1.5px solid #f6dc97;color:#f6dc97}'
     + '@media(prefers-reduced-motion:reduce){#svRue .ens{animation:none!important}}';
   document.head.appendChild(st);
   box.dir = L === 'ar' ? 'rtl' : 'ltr';
-  box.innerHTML = '<div class="sv-h"><h2>' + esc(t.t) + '</h2><small role="status">' + esc(t.tap) + '</small><button type="button" hidden>↻ ' + esc(t.again) + '</button></div><div id="svRue" class="neuf"></div><div id="svInfo" hidden></div>';
+  box.innerHTML = '<div class="sv-h"><h2>' + esc(t.t) + '</h2><small role="status">' + esc(t.tap) + '</small><button type="button" hidden>↻ ' + esc(t.again) + '</button><button type="button" class="sv-i" aria-label="Sources">ⓘ</button></div><div id="svRue" class="neuf"></div><div id="svInfo" hidden></div>';
   var msg = box.querySelector('small'), again = box.querySelector('.sv-h button'), rue = document.getElementById('svRue'), info = document.getElementById('svInfo');
 
   /* ----- la rue ----- */
-  var W = 132, H = 276, found = {}, cand = {}, pos = null, done = false, sel = '', order = C.slice();
+  var W = 132, H = 276, found = {}, cand = {}, pos = null, done = false, sel = '', alt = null, order = C.slice();
   var fmt = function (m) { return m < 995 ? Math.max(10, Math.round(m / 10) * 10) + t.m : (m / 1000).toFixed(m < 1e4 ? 1 : 0).replace('.', L === 'en' || L === 'zh' ? '.' : ',') + t.km; };
   function draw() {
     var r = 7, R = function () { return (r = r * 16807 % 2147483647) / 2147483647; }, w = order.length * W + 20, sky = '', b = '', x, i;
@@ -70,18 +70,38 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
   }
   function show() {
     var s = C.filter(function (c) { return c.k === sel; })[0]; if (!s) { info.hidden = true; return; }
-    var f = found[s.k]; info.hidden = false;
+    var eat = s.k === 'resto' || s.k === 'cafe', f = alt && alt.k === s.k ? alt.p : found[s.k]; info.hidden = false;
     if (!f) { info.innerHTML = '<div><b>' + esc(s.n) + '</b><small>' + esc(done ? t.none : msg.textContent) + '</small></div>'; return; }
-    var w = t.dir[Math.round(brg(pos, f) / 45) % 8], tel = String(f.tel || '').split(/[;,]/)[0].replace(/[^\d+]/g, '');
-    info.innerHTML = '<div><b dir="auto">' + esc(f.n || s.n) + '</b><small>' + esc((f.n ? s.n + ' · ' : '') + t.at.replace('{d}', fmt(f.d)).replace('{w}', w)) + '</small><small>' + esc(t.h) + ' · © OpenStreetMap</small></div>'
-      + '<span>' + (tel.length > 5 ? '<a class="tel" href="tel:' + esc(tel) + '">' + esc(t.call) + '</a>' : '') + '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + f.lat + ',' + f.lon + '">' + esc(t.go) + '</a></span>';
+    f.d = dist(pos, f);
+    var w = t.dir[Math.round(brg(pos, f) / 45) % 8], tel = String(f.tel || '').split(/[;,]/)[0].replace(/[^\d+]/g, ''), menu = eat && /^[\w-]+@[a-z-]+$/.test(f.m || '') ? f.m : '';
+    var near2 = null; if (eat && !menu) (cand[s.k] || []).forEach(function (p) { if (p.m) { var d = dist(pos, p); if (d < 30000 && (!near2 || d < near2.d)) near2 = { p: p, d: d }; } });
+    info.innerHTML = '<div><b dir="auto">' + esc(f.n || s.n) + '</b><small>' + esc((f.n ? s.n + ' · ' : '') + t.at.replace('{d}', fmt(f.d)).replace('{w}', w)) + '</small>' + (f.x ? '<small>' + esc(t.x) + '</small>' : '') + '</div>'
+      + '<span>' + (menu ? '<button type="button" class="menu">📖 ' + esc(t.menu) + '</button>' : '')
+      + (tel.length > 5 ? '<a class="tel" href="tel:' + esc(tel) + '">' + esc(t.call) + '</a>' : '') + '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + f.lat + ',' + f.lon + '">' + esc(t.go) + '</a></span>'
+      + (near2 ? '<button type="button" class="mp">📖 ' + esc(t.mp) + '<bdi>' + esc(near2.p.n || s.n) + '</bdi>, ' + esc(fmt(near2.d)) + '</button>' : '') + (eat ? '<button type="button" class="mp all">🍽️ ' + esc(t.all) + '</button>' : '');
+    if (menu) info.querySelector('.menu').onclick = function () { carte(f.n || s.n, menu); };
+    if (eat) info.querySelector('.all').onclick = function () { var b = document.querySelector('.cat[data-c="faim"]'); if (b) b.click(); };
+    if (near2) info.querySelector('.mp:not(.all)').onclick = function () { alt = { k: s.k, p: near2.p }; show(); };
+  }
+
+  /* le menu avec les plats et les prix : même source et même fenêtre que la rubrique 🍽️ Restaurants d'Alami */
+  var MENUS = 'https://glovo.lordsidhom78.workers.dev', read = {};
+  async function carte(name, ref) {
+    var d = document.getElementById('faimDlg'), a = ref.split('@');
+    if (!d) { d = document.createElement('dialog'); d.id = 'faimDlg'; d.setAttribute('data-notr', ''); document.body.append(d); d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-x]')) d.close(); }); }
+    var head = '<div class="fmd-h"><b>📖 ' + esc(name) + '</b><button type="button" data-x aria-label="' + esc(t.cl) + '">✕</button></div>', me = d._r = {};
+    d.dir = L === 'ar' ? 'rtl' : 'ltr'; d.innerHTML = head + '<div class="fmd-b"><p>⏳</p></div>'; if (!d.open) d.showModal();
+    var pl = read[ref] || []; if (!pl.length) try { var r = await fetch(MENUS + '/menu?slug=' + encodeURIComponent(a[0]) + '&ville=' + encodeURIComponent(a[1]), { signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined }); if (r.ok) pl = (await r.json()).plats || []; } catch (e) {}
+    if (d._r !== me || !d.open) return; if (pl.length) read[ref] = pl;
+    var cats = [], by = {}; pl.forEach(function (p) { var c = p.categorie || t.oth; if (!by[c]) { by[c] = []; cats.push(c); } by[c].push(p); });
+    d.innerHTML = head + '<div class="fmd-b">' + (pl.length ? cats.map(function (c) { return '<h4>' + esc(c) + '</h4><ul class="fm-d">' + by[c].map(function (p) { return '<li><span>' + esc(p.nom) + '</span>' + (p.prix != null && isFinite(+p.prix) ? '<b>' + String(Math.round(p.prix * 1000) / 1000).replace('.', L === 'fr' ? ',' : '.') + ' DT</b>' : '') + '</li>'; }).join('') + '</ul>'; }).join('') : '<p>' + esc(t.no) + '</p>') + '</div>';
   }
 
   /* ----- recherche ----- */
   var rad = Math.PI / 180;
   function dist(a, b) { var x = Math.pow(Math.sin((b.lat - a.lat) * rad / 2), 2) + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.pow(Math.sin((b.lon - a.lon) * rad / 2), 2); return 12742000 * Math.asin(Math.sqrt(x)); }
   function brg(a, b) { var y = Math.sin((b.lon - a.lon) * rad) * Math.cos(b.lat * rad), x = Math.cos(a.lat * rad) * Math.sin(b.lat * rad) - Math.sin(a.lat * rad) * Math.cos(b.lat * rad) * Math.cos((b.lon - a.lon) * rad); return (Math.atan2(y, x) / rad + 360) % 360; }
-  var EP = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'], KC = 'alami-services';
+  var EP = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'], KC = 'alami-services4';
   async function osm(q) {   // méthode de Farhoum (svcOverpass) : les 3 serveurs ensemble, le premier qui répond gagne, 2 essais
     for (var round = 0; round < 2; round++) {
       var ctls = [], pend = EP.map(function (ep) { var c = new AbortController(); ctls.push(c); var tm = setTimeout(function () { c.abort(); }, 30000);
@@ -92,8 +112,8 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
     }
     throw new Error('osm');
   }
-  function add(k, p) { if (!isFinite(p.lat) || !isFinite(p.lon)) return; (cand[k] = cand[k] || []).push({ lat: +p.lat, lon: +p.lon, n: String(p.n || '').slice(0, 80), tel: p.tel || '' }); }
-  function near() { found = {}; Object.keys(cand).forEach(function (k) { cand[k].forEach(function (p) { var d = dist(pos, p); if (!found[k] || d < found[k].d) found[k] = { lat: p.lat, lon: p.lon, n: p.n, tel: p.tel, d: d }; }); }); }
+  function add(k, p) { if (!isFinite(p.lat) || !isFinite(p.lon)) return; (cand[k] = cand[k] || []).push({ lat: +p.lat, lon: +p.lon, n: String(p.n || '').slice(0, 80), tel: p.tel || '', x: p.x || 0, m: p.m || '', f: p.f || '' }); }
+  function near() { found = {}; Object.keys(cand).forEach(function (k) { cand[k].forEach(function (p) { var d = dist(pos, p); var c = d + (p.x ? 300 : 0); if (!found[k] || c < found[k].c) found[k] = { lat: p.lat, lon: p.lon, n: p.n, tel: p.tel, d: d, c: c, x: p.x, m: p.m, f: p.f }; }); }); }   // x : position moins sûre, on préfère un lieu bien placé tout proche
   function app(name) {   // pont « ?bridge=1 » des applications de Kieda, comme dans Farhoum
     return new Promise(function (ok) { var o = 'https://' + name + '.kieda.online', f = document.createElement('iframe'), tm, sent = false;
       function end(v) { clearTimeout(tm); window.removeEventListener('message', h); f.remove(); ok(v); }
@@ -115,12 +135,12 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
     var c = mem().filter(function (c) { return dist(c.p, here) < 200; })[0];
     if (c) { cand = c.f; mid = c.p; done = true; busy = false; msg.textContent = ''; near(); paint(first); return; }
     if (first) { msg.textContent = t.wait; rue.classList.add('cherche'); show(); }
-    var miss = C.slice(), fail = false, n = {}, fin = false; cand = n;
+    var miss = C.slice(), fail = false, n = {}; cand = n;
     var upd = function () { if (g !== gen) return; near(); if (Object.keys(n).length) { msg.textContent = ''; rue.classList.remove('cherche'); } if (open) paint(first); };
     if (!first) Object.keys(old).forEach(function (k) { n[k] = old[k].slice(); });
-    // secours : la liste embarquée remplit la rue si rien n'est arrivé au bout de 4 s, ou s'il manque des services à la fin
-    var spare = function () { return list().then(function (o) { if (g !== gen) return; Object.keys(o).forEach(function (k) { if (I[k]) o[k].forEach(function (p) { if (Math.abs(p.lat - here.lat) < .5 && dist(here, p) < 40000) add(k, p); }); }); upd(); }); };
-    var tm = setTimeout(function () { if (!fin) spare(); }, 4000);
+    // la liste embarquée remplit la rue tout de suite ; la recherche de Farhoum complète ensuite
+    var spare = function () { return list().then(function (o) { if (g !== gen) return; Object.keys(o).forEach(function (k) { if (I[k]) o[k].forEach(function (p) { if (Math.abs(p.lat - here.lat) < .9 && dist(here, p) < 100000) add(k, p); }); }); upd(); }); };
+    spare();
     // 1) les applications de Kieda  2) OpenStreetMap, à 1,5 puis 5 puis 18 km : comme dans Farhoum, mais en même temps
     var apps = Promise.all(C.filter(function (s) { return s.app; }).map(function (s) { return app(s.app).then(function (r) { if (!r || g !== gen) return;
       (Array.isArray(r.pois) && r.pois.length ? r.pois : [r]).forEach(function (q) { add(s.k, { lat: +q.lat, lon: +q.lng, n: q.name }); }); upd(); }, function () {}); }));
@@ -128,14 +148,14 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
       try { var els = await osm('[out:json][timeout:25];(' + miss.map(function (s) { return 'node["' + s.tag[0] + '"="' + s.tag[1] + '"]' + (s.k === 'mosquee' ? '["religion"="muslim"]' : '') + '(around:' + R + ',' + here.lat + ',' + here.lon + ');'; }).join('') + ');out body;'); } catch (e) { fail = true; break; }
       var got = {}; els.forEach(function (e) { var t = e.tags || {}; miss.forEach(function (s) { if (t[s.tag[0]] === s.tag[1]) { got[s.k] = 1; add(s.k, { lat: e.lat, lon: e.lon, n: (L === 'ar' ? t['name:ar'] : t['name:fr']) || t.name, tel: t.phone || t['contact:phone'] || t['contact:mobile'] }); } }); });
       miss = miss.filter(function (s) { return !got[s.k]; }); upd(); if (miss.length && R < 18000) await new Promise(function (r) { setTimeout(r, 1500); }); }
-    fin = true; clearTimeout(tm); await spare();
+    await spare();
     busy = false; rue.classList.remove('cherche'); mid = here; done = true;
     var any = Object.keys(n).length; msg.textContent = any ? '' : t.net; again.hidden = !!any; if (any && !fail) keep(here, n); if (!any) mid = null; near(); if (open) paint(first);
     apps.then(function () { if (any && !fail && g === gen) keep(here, n); });
   }
   var lst = null;
   function list() { return lst || (lst = fetch('lieux-tunisie.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
-    var o = {}; Object.keys(j.f).forEach(function (k) { var a = 0, b = 0; o[k] = j.f[k].map(function (r) { a += r[0]; b += r[1]; return { lat: a / 1e5, lon: b / 1e5, n: (L === 'ar' && r[3]) || r[2] || r[3] || '', tel: r[4] || '' }; }); }); return o; }).catch(function () { lst = null; return {}; })); }
+    var o = {}; Object.keys(j.f).forEach(function (k) { var a = 0, b = 0; o[k] = j.f[k].map(function (r) { a += r[0]; b += r[1]; return { lat: a / 1e5, lon: b / 1e5, n: (L === 'ar' && r[3]) || r[2] || r[3] || '', tel: r[4] || '', x: r[5] || 0, m: r[6] || '', f: r[7] || '' }; }); }); return o; }).catch(function () { lst = null; return {}; })); }
   function moved(p) { if (!open) return; pos = { lat: p.coords.latitude, lon: p.coords.longitude }; check(); }
   function check() {
     if (!open || !pos) return;
@@ -146,11 +166,13 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
     if (!mid) msg.textContent = t.wait;
     watch = navigator.geolocation.watchPosition(moved, function (e) { if (!pos) { msg.textContent = t.gps; if (e.code === 1) stop(); } }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 25000 }); }
   function stop() { if (watch !== null) navigator.geolocation.clearWatch(watch); watch = null; }
-  function pick(k) { sel = k; rue.classList.remove('neuf'); rue.querySelectorAll('.b').forEach(function (g) { g.classList.toggle('on', g.dataset.k === k); }); show(); if (watch === null) start(); else if (!mid && pos && !busy) search(); }
+  function pick(k) { sel = k; alt = null; rue.classList.remove('neuf'); rue.querySelectorAll('.b').forEach(function (g) { g.classList.toggle('on', g.dataset.k === k); }); show(); if (watch === null) start(); else if (!mid && pos && !busy) search(); }
   rue.addEventListener('click', function (e) { var g = e.target.closest('.b'); if (g) pick(g.dataset.k); });
   rue.addEventListener('keydown', function (e) { var g = e.target.closest('.b'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g.dataset.k); } });
   again.onclick = function () { again.hidden = true; if (pos) search(); else start(); };
   setInterval(check, 5000);
+  // crédit des données, demandé par leur licence : rangé derrière le petit ⓘ
+  box.querySelector('.sv-i').onclick = function () { sel = ''; alt = null; rue.querySelectorAll('.on').forEach(function (g) { g.classList.remove('on'); }); info.hidden = false; info.innerHTML = '<small>© OpenStreetMap (ODbL) · Overture Maps (CDLA-Permissive-2.0)</small>'; };
   function view(v) { if (v === open) return; open = v; if (!v) { stop(); return; } if (!rue.firstChild) draw(); at = 0; pos = null; start(); }
   document.addEventListener('visibilitychange', function () { if (!open) return; if (document.hidden) stop(); else start(); });
   // le bouton amène directement à la rue ; les horaires de prière restent au-dessus
