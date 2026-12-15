@@ -8,10 +8,10 @@
   var box = document.getElementById('servProches'); if (!box) return;
   var lang = String((window.AalamiLang && AalamiLang.info && AalamiLang.info.c) || document.documentElement.lang || 'fr').slice(0, 2);
   var S = {
-    fr: { t: 'Services proches', tap: 'Touche une enseigne', wait: 'Je cherche autour de toi…', gps: 'Autorise la position pour trouver les services proches.', net: 'Recherche impossible pour le moment. Réessaie.', none: 'Rien trouvé à moins de 100 km', go: 'Y aller', call: 'Appeler', menu: 'Menu', all: 'Tous les menus', no: 'Menu indisponible pour le moment.', oth: 'Autres', cl: 'Fermer', mp: 'Menu le plus proche : ', x: 'Position à confirmer : appelle avant d’y aller', again: 'Actualiser', at: 'à {d}, {w}', dir: ['au nord', 'au nord-est', 'à l’est', 'au sud-est', 'au sud', 'au sud-ouest', 'à l’ouest', 'au nord-ouest'], m: ' m', km: ' km' },
-    ar: { t: 'خدمات قريبة', tap: 'المس لافتة', wait: 'أبحث حولك…', gps: 'اسمح بالموقع لإيجاد الخدمات القريبة.', net: 'تعذّر البحث الآن. أعد المحاولة.', none: 'لا شيء على أقل من 100 كم', go: 'اذهب', call: 'اتصل', menu: 'القائمة', all: 'كل القوائم', no: 'القائمة غير متوفرة حاليًا.', oth: 'أخرى', cl: 'إغلاق', mp: 'أقرب قائمة طعام: ', x: 'الموقع غير مؤكد: اتصل قبل الذهاب', again: 'تحديث', at: 'على بعد {d}، {w}', dir: ['شمالاً', 'شمال شرق', 'شرقاً', 'جنوب شرق', 'جنوباً', 'جنوب غرب', 'غرباً', 'شمال غرب'], m: ' م', km: ' كم' },
-    en: { t: 'Nearby services', tap: 'Tap a sign', wait: 'Searching around you…', gps: 'Allow location to find nearby services.', net: 'Search unavailable right now. Try again.', none: 'Nothing found within 100 km', go: 'Directions', call: 'Call', menu: 'Menu', all: 'All menus', no: 'Menu unavailable right now.', oth: 'Other', cl: 'Close', mp: 'Nearest menu: ', x: 'Location to confirm: call before going', again: 'Refresh', at: '{d} away, {w}', dir: ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], m: ' m', km: ' km' },
-    zh: { t: '附近服务', tap: '点一个招牌', wait: '正在搜索附近…', gps: '请允许定位以查找附近服务。', net: '暂时无法搜索，请重试。', none: '100 公里内没有找到', go: '前往', call: '拨打', menu: '菜单', all: '全部菜单', no: '暂无菜单。', oth: '其他', cl: '关闭', mp: '最近的菜单：', x: '位置待确认：请先致电', again: '刷新', at: '{d}，{w}', dir: ['北', '东北', '东', '东南', '南', '西南', '西', '西北'], m: ' 米', km: ' 公里' }
+    fr: { t: 'Services proches', tap: 'Touche une enseigne', wait: 'Je cherche autour de toi…', gps: 'Autorise la position pour trouver les services proches.', net: 'Recherche impossible pour le moment. Réessaie.', none: 'Rien trouvé à moins de 100 km', go: 'Y aller', call: 'Appeler', menu: 'Menu', no: 'Menu indisponible pour le moment.', oth: 'Autres', cl: 'Fermer', x: 'Position à confirmer : appelle avant d’y aller', again: 'Actualiser', at: 'à {d}, {w}', dir: ['au nord', 'au nord-est', 'à l’est', 'au sud-est', 'au sud', 'au sud-ouest', 'à l’ouest', 'au nord-ouest'], m: ' m', km: ' km' },
+    ar: { t: 'خدمات قريبة', tap: 'المس لافتة', wait: 'أبحث حولك…', gps: 'اسمح بالموقع لإيجاد الخدمات القريبة.', net: 'تعذّر البحث الآن. أعد المحاولة.', none: 'لا شيء على أقل من 100 كم', go: 'اذهب', call: 'اتصل', menu: 'القائمة', no: 'القائمة غير متوفرة حاليًا.', oth: 'أخرى', cl: 'إغلاق', x: 'الموقع غير مؤكد: اتصل قبل الذهاب', again: 'تحديث', at: 'على بعد {d}، {w}', dir: ['شمالاً', 'شمال شرق', 'شرقاً', 'جنوب شرق', 'جنوباً', 'جنوب غرب', 'غرباً', 'شمال غرب'], m: ' م', km: ' كم' },
+    en: { t: 'Nearby services', tap: 'Tap a sign', wait: 'Searching around you…', gps: 'Allow location to find nearby services.', net: 'Search unavailable right now. Try again.', none: 'Nothing found within 100 km', go: 'Directions', call: 'Call', menu: 'Menu', no: 'Menu unavailable right now.', oth: 'Other', cl: 'Close', x: 'Location to confirm: call before going', again: 'Refresh', at: '{d} away, {w}', dir: ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], m: ' m', km: ' km' },
+    zh: { t: '附近服务', tap: '点一个招牌', wait: '正在搜索附近…', gps: '请允许定位以查找附近服务。', net: '暂时无法搜索，请重试。', none: '100 公里内没有找到', go: '前往', call: '拨打', menu: '菜单', no: '暂无菜单。', oth: '其他', cl: '关闭', x: '位置待确认：请先致电', again: '刷新', at: '{d}，{w}', dir: ['北', '东北', '东', '东南', '南', '西南', '西', '西北'], m: ' 米', km: ' 公里' }
   }, L = S[lang] ? lang : 'fr', t = S[L];
   var I = {
 pharmacie:'M16.5 4.300A8.800 8.800 0 1 0 16.500 19.700A8.600 8.600 0 0 1 16.500 4.300z',hopital:'M4 3h16v18H4zM9 8v8M15 8v8M9 12h6',dentiste:'M7 3c2 0 3 1 5 1s3-1 5-1c3 0 4 3 3 7-1 3-1.500 4-2 7-.4 3-1 4-2 4-1.500 0-1.500-6-4-6s-2.500 6-4 6c-1 0-1.600-1-2-4-.5-3-1-4-2-7C3 6 4 3 7 3z',
@@ -36,9 +36,9 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
 
   var st = document.createElement('style');
   st.textContent = '#servProches{border-radius:14px;overflow:hidden;background:#0a1740;color:#fff;border:1.5px solid #d9b45a;margin:0 0 14px;scroll-margin-top:calc(var(--hh,58px) + 12px)}#servProches[hidden]{display:none}@media(max-width:900px){#servProches{scroll-margin-top:calc(var(--hh,58px) + 70px)}}#servProches .sv-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px 6px;min-height:44px}#servProches h2{margin:0;font-size:18px;color:#f6dc97}#servProches .sv-h button{min-height:36px;background:none;border:1px solid #d9b45a88;border-radius:9px;color:#f6dc97;font:700 13.5px system-ui,sans-serif;padding:4px 11px;cursor:pointer}#servProches .sv-h small{color:#cdd6f5;font-size:14px}'
-    + '#svRue{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;direction:ltr;-webkit-overflow-scrolling:touch}#svRue::-webkit-scrollbar{display:none}#svRue svg{display:block;height:220px;width:auto;max-width:none}#svRue .b{cursor:pointer;outline:none!important;-webkit-tap-highlight-color:transparent}#svRue .neon{fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#svRue .b:focus-visible .cad,#svRue .b.on .cad{stroke:#ffe9b0;stroke-width:2.5}#svRue .b.no{opacity:.45}'
+    + '#svRue{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;direction:ltr;-webkit-overflow-scrolling:touch}#svRue::-webkit-scrollbar{display:none}#svRue svg{display:block;height:220px;width:auto;max-width:none}#svRue{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#svRue .b{cursor:pointer;outline:none!important;-webkit-tap-highlight-color:transparent}#svRue .neon{fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#svRue .b:focus-visible .cad,#svRue .b.on .cad{stroke:#ffe9b0;stroke-width:2.5}#svRue .b.no{opacity:.45}'
     + '#svRue.neuf .ens{animation:svAl 2.1s var(--d) 1 both}@keyframes svAl{0%,18%,26%,48%,56%{opacity:.12}20%,24%,50%,54%,62%,100%{opacity:1}}#svRue .b.on .ens{animation:svBat 1.1s 3}@keyframes svBat{50%{opacity:.35}}#svRue.cherche .ens{animation:svBat 1.4s infinite}'
-    + '#svInfo{display:flex;align-items:center;gap:10px;padding:11px 14px 12px;border-top:1px solid #d9b45a66;flex-wrap:wrap}#svInfo[hidden]{display:none}#svInfo div{flex:1 1 190px;min-width:0}#svInfo span{display:flex;gap:8px;flex:0 1 auto;flex-wrap:wrap}#svInfo .menu{min-height:46px;border:0;border-radius:11px;padding:0 17px;font:800 15.5px system-ui,sans-serif;background:#1a8a43;color:#fff;cursor:pointer}#svInfo .mp{flex:1 1 100%;min-height:44px;padding:8px 12px;border:1px solid #d9b45a88;border-radius:11px;background:none;color:#f6dc97;font:700 14.5px system-ui,sans-serif;text-align:start;cursor:pointer}#servProches .sv-h .sv-i{border:0;padding:4px 8px;min-width:36px;opacity:.65;font-weight:400}#svInfo b{display:block;font-size:17px;color:#fff}#svInfo small{display:block;font-size:14px;line-height:1.45;color:#cdd6f5}#svInfo a{display:flex;align-items:center;min-height:46px;border-radius:11px;padding:0 15px;white-space:nowrap;font-weight:800;font-size:15.500px;text-decoration:none;background:linear-gradient(#f6dc97,#c9982f);color:#1b1404}#svInfo a.tel{background:none;border:1.5px solid #f6dc97;color:#f6dc97}'
+    + '#svInfo{display:flex;align-items:center;gap:10px;padding:11px 14px 12px;border-top:1px solid #d9b45a66;flex-wrap:wrap}#svInfo[hidden]{display:none}#svInfo div{flex:1 1 190px;min-width:0}#svInfo span{display:flex;gap:8px;flex:0 1 auto;flex-wrap:wrap}#svInfo .menu{min-height:46px;border:0;border-radius:11px;padding:0 17px;font:800 15.5px system-ui,sans-serif;background:#1a8a43;color:#fff;cursor:pointer}#servProches .sv-h .sv-i{border:0;padding:4px 8px;min-width:36px;opacity:.65;font-weight:400}#svInfo b{display:block;font-size:17px;color:#fff}#svInfo small{display:block;font-size:14px;line-height:1.45;color:#cdd6f5}#svInfo a{display:flex;align-items:center;min-height:46px;border-radius:11px;padding:0 15px;white-space:nowrap;font-weight:800;font-size:15.500px;text-decoration:none;background:linear-gradient(#f6dc97,#c9982f);color:#1b1404}#svInfo a.tel{background:none;border:1.5px solid #f6dc97;color:#f6dc97}'
     + '@media(prefers-reduced-motion:reduce){#svRue .ens{animation:none!important}}';
   document.head.appendChild(st);
   box.dir = L === 'ar' ? 'rtl' : 'ltr';
@@ -46,7 +46,7 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
   var msg = box.querySelector('small'), again = box.querySelector('.sv-h button'), rue = document.getElementById('svRue'), info = document.getElementById('svInfo');
 
   /* ----- la rue ----- */
-  var W = 132, H = 276, found = {}, cand = {}, pos = null, done = false, sel = '', alt = null, order = C.slice();
+  var W = 132, H = 276, found = {}, cand = {}, pos = null, done = false, sel = '', order = C.slice();
   var fmt = function (m) { return m < 995 ? Math.max(10, Math.round(m / 10) * 10) + t.m : (m / 1000).toFixed(m < 1e4 ? 1 : 0).replace('.', L === 'en' || L === 'zh' ? '.' : ',') + t.km; };
   function draw() {
     var r = 7, R = function () { return (r = r * 16807 % 2147483647) / 2147483647; }, w = order.length * W, sky = '', b = '', x, i;
@@ -72,18 +72,13 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
   }
   function show() {
     var s = C.filter(function (c) { return c.k === sel; })[0]; if (!s) { info.hidden = true; return; }
-    var eat = s.k === 'resto' || s.k === 'cafe', f = alt && alt.k === s.k ? alt.p : found[s.k]; info.hidden = false;
+    var eat = s.k === 'resto' || s.k === 'cafe', f = found[s.k]; info.hidden = false;
     if (!f) { info.innerHTML = '<div><b>' + esc(s.n) + '</b><small>' + esc(done ? t.none : msg.textContent) + '</small></div>'; return; }
-    f.d = dist(pos, f);
     var w = t.dir[Math.round(brg(pos, f) / 45) % 8], tel = String(f.tel || '').split(/[;,]/)[0].replace(/[^\d+]/g, ''), menu = eat && /^[\w-]+@[a-z-]+$/.test(f.m || '') ? f.m : '';
-    var near2 = null; if (eat && !menu) (cand[s.k] || []).forEach(function (p) { if (p.m) { var d = dist(pos, p); if (d < 30000 && (!near2 || d < near2.d)) near2 = { p: p, d: d }; } });
-    info.innerHTML = '<div><b dir="auto">' + esc(f.n || s.n) + '</b><small>' + esc((f.n ? s.n + ' · ' : '') + t.at.replace('{d}', fmt(f.d)).replace('{w}', w)) + '</small>' + (f.x ? '<small>' + esc(t.x) + '</small>' : '') + '</div>'
+    info.innerHTML = '<div><b><bdi>' + esc(f.n || s.n) + '</bdi></b><small>' + esc((f.n ? s.n + ' · ' : '') + t.at.replace('{d}', fmt(f.d)).replace('{w}', w)) + '</small>' + (f.x ? '<small>' + esc(t.x) + '</small>' : '') + '</div>'
       + '<span>' + (menu ? '<button type="button" class="menu">📖 ' + esc(t.menu) + '</button>' : '')
-      + (tel.length > 5 ? '<a class="tel" href="tel:' + esc(tel) + '">' + esc(t.call) + '</a>' : '') + '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + f.lat + ',' + f.lon + '">' + esc(t.go) + '</a></span>'
-      + (near2 ? '<button type="button" class="mp">📖 ' + esc(t.mp) + '<bdi>' + esc(near2.p.n || s.n) + '</bdi>, ' + esc(fmt(near2.d)) + '</button>' : '') + (eat ? '<button type="button" class="mp all">🍽️ ' + esc(t.all) + '</button>' : '');
+      + (tel.length > 5 ? '<a class="tel" href="tel:' + esc(tel) + '">' + esc(t.call) + '</a>' : '') + '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + f.lat + ',' + f.lon + '">' + esc(t.go) + '</a></span>';
     if (menu) info.querySelector('.menu').onclick = function () { carte(f.n || s.n, menu); };
-    if (eat) info.querySelector('.all').onclick = function () { var b = document.querySelector('.cat[data-c="faim"]'); if (b) b.click(); };
-    if (near2) info.querySelector('.mp:not(.all)').onclick = function () { alt = { k: s.k, p: near2.p }; show(); };
   }
 
   /* le menu avec les plats et les prix : même source et même fenêtre que la rubrique 🍽️ Restaurants d'Alami */
@@ -133,7 +128,26 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
     var x = T + i * o - (rue.clientWidth - o) / 2, now = rue.scrollLeft; while (x - now > T / 2) x -= T; while (now - x > T / 2) x += T; if (x < 0) x += T;
     if (smooth && !matchMedia('(prefers-reduced-motion:reduce)').matches) rue.scrollTo({ left: x, behavior: 'smooth' }); else { rue.scrollLeft = x; loop(true); } }
   var idle = 0; rue.addEventListener('scroll', function () { loop(false); clearTimeout(idle); idle = setTimeout(function () { if (!hold) loop(true); }, 160); }, { passive: true });
-  var hold = false; rue.addEventListener('touchstart', function () { hold = true; }, { passive: true }); ['touchend', 'touchcancel'].forEach(function (n) { rue.addEventListener(n, function () { hold = false; clearTimeout(idle); idle = setTimeout(function () { loop(true); }, 300); }, { passive: true }); });
+  /* la rue avance toute seule dès qu'on pose le doigt ou le curseur ; toucher un service l'arrête dessus */
+  var hold = false, go = false, fx = 0, last = 0, raf = 0, rest = 0, SPEED = 55;
+  var calm = matchMedia('(prefers-reduced-motion:reduce)');
+  function step(ts) { raf = 0; if (!go || !open) return; var dt = Math.min(60, ts - (last || ts)), T = tour(); last = ts;
+    if (T && !document.hidden && ts >= rest) { if (Math.abs(fx - rue.scrollLeft) > 3) fx = rue.scrollLeft; fx += SPEED * dt / 1000; if (fx >= T * 1.5) fx -= T; rue.scrollLeft = fx; }
+    raf = requestAnimationFrame(step); }
+  function run() { if (calm.matches || !open) return; go = true; last = 0; fx = rue.scrollLeft; if (!raf) raf = requestAnimationFrame(step); }
+  function halt() { go = false; }
+  // doigt : posé, la rue avance ; glissé, elle suit le doigt puis repart doucement
+  rue.addEventListener('touchstart', function () { hold = true; rest = 0; run(); }, { passive: true });
+  rue.addEventListener('touchmove', function () { rest = performance.now() + 700; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(function (n) { rue.addEventListener(n, function () { hold = false; if (rest > performance.now()) rest = performance.now() + 900; clearTimeout(idle); idle = setTimeout(function () { loop(true); }, 300); }, { passive: true }); });
+  // curseur : dessus, elle avance ; on peut aussi la tirer avec la souris
+  var drag = null, dragged = false;
+  rue.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { rest = 0; run(); } });
+  rue.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !drag) halt(); });
+  rue.addEventListener('pointerdown', function (e) { dragged = false; if (e.pointerType === 'mouse' && e.button === 0) drag = { x: e.clientX, l: rue.scrollLeft }; });
+  window.addEventListener('pointermove', function (e) { if (!drag) return; var d = e.clientX - drag.x; if (!dragged && Math.abs(d) < 6) return; dragged = true; rest = performance.now() + 500; var T = tour(), x = drag.l - d; if (x < 4) { x += T; drag.l += T; } else if (x > T * 2) { x -= T; drag.l -= T; } rue.scrollLeft = x; });
+  window.addEventListener('pointerup', function (e) { if (!drag) return; drag = null; if (!rue.contains(e.target)) halt(); });
+  rue.addEventListener('dragstart', function (e) { e.preventDefault(); });
   function paint(home) { var l = rue.scrollLeft; sort(); rue.classList.remove('neuf'); draw(); show(); if (home && sel) center(sel); else rue.scrollLeft = home || !l ? tour() : l; }
   var busy = false, at = 0, mid = null, watch = null, open = false, drawn = null, gen = 0;
   function mem() { try { var l = JSON.parse(localStorage.getItem(KC)); return Array.isArray(l) ? l.filter(function (c) { return c && c.p && c.f && Date.now() - c.t < 6048e5; }) : []; } catch (e) { return []; } }
@@ -175,16 +189,16 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
     if (!mid) msg.textContent = t.wait;
     watch = navigator.geolocation.watchPosition(moved, function (e) { if (!pos) { msg.textContent = t.gps; if (e.code === 1) stop(); } }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 25000 }); }
   function stop() { if (watch !== null) navigator.geolocation.clearWatch(watch); watch = null; }
-  function pick(k) { sel = k; alt = null; rue.classList.remove('neuf'); rue.querySelectorAll('.b').forEach(function (g) { g.classList.toggle('on', g.dataset.k === k); }); show(); if (watch === null) start(); else if (!mid && pos && !busy) search(); }
-  rue.addEventListener('click', function (e) { var g = e.target.closest('.b'), k = g && g.dataset.k;
+  function pick(k) { sel = k; rue.classList.remove('neuf'); rue.querySelectorAll('.b').forEach(function (g) { g.classList.toggle('on', g.dataset.k === k); }); show(); if (watch === null) start(); else if (!mid && pos && !busy) search(); }
+  rue.addEventListener('click', function (e) { if (dragged) { dragged = false; return; } halt(); var g = e.target.closest('.b'), k = g && g.dataset.k;
     if (!k) { var T = tour(), x = (rue.scrollLeft + e.clientX - rue.getBoundingClientRect().left) % T; k = (order[Math.floor(x / T * order.length)] || {}).k; }   // touché sur une des rues voisines
     if (k) { pick(k); center(k, true); } });
   rue.addEventListener('keydown', function (e) { var g = e.target.closest('.b'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g.dataset.k); center(g.dataset.k, true); } });
   again.onclick = function () { again.hidden = true; if (pos) search(); else start(); };
   setInterval(check, 5000);
   // crédit des données, demandé par leur licence : rangé derrière le petit ⓘ
-  box.querySelector('.sv-i').onclick = function () { sel = ''; alt = null; rue.querySelectorAll('.on').forEach(function (g) { g.classList.remove('on'); }); info.hidden = false; info.innerHTML = '<small>© OpenStreetMap (ODbL) · Overture Maps (CDLA-Permissive-2.0)</small>'; };
-  function view(v) { if (v === open) return; open = v; if (!v) { stop(); return; } if (!rue.firstChild) draw(); if (!rue.scrollLeft) rue.scrollLeft = tour(); at = 0; pos = null; start(); }
+  box.querySelector('.sv-i').onclick = function () { sel = ''; rue.querySelectorAll('.on').forEach(function (g) { g.classList.remove('on'); }); info.hidden = false; info.innerHTML = '<small>© OpenStreetMap (ODbL) · Overture Maps (CDLA-Permissive-2.0)</small>'; };
+  function view(v) { if (v === open) return; open = v; if (!v) { stop(); halt(); return; } if (!rue.firstChild) draw(); if (!rue.scrollLeft) rue.scrollLeft = tour(); at = 0; pos = null; start(); }
   document.addEventListener('visibilitychange', function () { if (!open) return; if (document.hidden) stop(); else start(); });
   // le bouton amène directement à la rue ; les horaires de prière restent au-dessus
   var cats = document.getElementById('cats'); if (cats) cats.addEventListener('click', function (e) { if (e.target.closest('[data-c="serv"]')) setTimeout(function () { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); });
