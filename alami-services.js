@@ -1,5 +1,6 @@
 /* Alami — 📍 services proches : une rue tunisienne la nuit, une enseigne au néon par service, du plus proche au plus loin.
-   Recherche : OpenStreetMap (1,5 km, 5 km, 18 km), puis saydaliati / mahattati / salati / dabi pour ce qui manque.
+   Recherche : la même que Farhoum (applications de Kieda + 3 serveurs OpenStreetMap interrogés en même temps).
+   Secours si rien ne répond : lieux-tunisie.json (© contributeurs OpenStreetMap, ODbL).
    Ouverte par le bouton « Services proches » (comme les autres rubriques). Tant qu'elle est ouverte, elle suit la personne qui bouge ;
    dès qu'on la quitte, plus de GPS ni de recherche. */
 (function () {
@@ -72,7 +73,7 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
     var f = found[s.k]; info.hidden = false;
     if (!f) { info.innerHTML = '<div><b>' + esc(s.n) + '</b><small>' + esc(done ? t.none : msg.textContent) + '</small></div>'; return; }
     var w = t.dir[Math.round(brg(pos, f) / 45) % 8], tel = String(f.tel || '').split(/[;,]/)[0].replace(/[^\d+]/g, '');
-    info.innerHTML = '<div><b dir="auto">' + esc(f.n || s.n) + '</b><small>' + esc((f.n ? s.n + ' · ' : '') + t.at.replace('{d}', fmt(f.d)).replace('{w}', w)) + '</small><small>' + esc(t.h) + '</small></div>'
+    info.innerHTML = '<div><b dir="auto">' + esc(f.n || s.n) + '</b><small>' + esc((f.n ? s.n + ' · ' : '') + t.at.replace('{d}', fmt(f.d)).replace('{w}', w)) + '</small><small>' + esc(t.h) + ' · © OpenStreetMap</small></div>'
       + '<span>' + (tel.length > 5 ? '<a class="tel" href="tel:' + esc(tel) + '">' + esc(t.call) + '</a>' : '') + '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + f.lat + ',' + f.lon + '">' + esc(t.go) + '</a></span>';
   }
 
@@ -80,11 +81,16 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
   var rad = Math.PI / 180;
   function dist(a, b) { var x = Math.pow(Math.sin((b.lat - a.lat) * rad / 2), 2) + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.pow(Math.sin((b.lon - a.lon) * rad / 2), 2); return 12742000 * Math.asin(Math.sqrt(x)); }
   function brg(a, b) { var y = Math.sin((b.lon - a.lon) * rad) * Math.cos(b.lat * rad), x = Math.cos(a.lat * rad) * Math.sin(b.lat * rad) - Math.sin(a.lat * rad) * Math.cos(b.lat * rad) * Math.cos((b.lon - a.lon) * rad); return (Math.atan2(y, x) / rad + 360) % 360; }
-  var EP = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'], KC = 'alami-services', ep = 0;
-  async function osm(q) {   // un serveur après l'autre, 25 s chacun
-    var err; for (var i = 0; i < EP.length; i++) { var c = new AbortController(), tm = setTimeout(function () { c.abort(); }, 25000);
-      try { var r = await fetch(EP[(ep + i) % EP.length], { method: 'POST', body: new URLSearchParams({ data: q }), signal: c.signal }); if (!r.ok) throw new Error(r.status); var j = await r.json(); if (!j || !Array.isArray(j.elements) || (j.remark && !j.elements.length)) throw new Error('osm'); ep = (ep + i) % EP.length; return j.elements; } catch (e) { err = e; } finally { clearTimeout(tm); } }
-    throw err;
+  var EP = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'], KC = 'alami-services';
+  async function osm(q) {   // méthode de Farhoum (svcOverpass) : les 3 serveurs ensemble, le premier qui répond gagne, 2 essais
+    for (var round = 0; round < 2; round++) {
+      var ctls = [], pend = EP.map(function (ep) { var c = new AbortController(); ctls.push(c); var tm = setTimeout(function () { c.abort(); }, 30000);
+        return fetch(ep, { method: 'POST', body: 'data=' + encodeURIComponent(q), signal: c.signal }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (j) { clearTimeout(tm); if (!j || !Array.isArray(j.elements) || (j.remark && !j.elements.length)) throw new Error('bad'); return j.elements; }, function (e) { clearTimeout(tm); throw e; }); });
+      try { var els = await new Promise(function (ok, ko) { var n = 0; pend.forEach(function (p) { p.then(ok, function () { if (++n === pend.length) ko(new Error('osm')); }); }); });
+        ctls.forEach(function (c) { try { c.abort(); } catch (e) {} }); return els; } catch (e) { if (!round) await new Promise(function (r) { setTimeout(r, 5000); }); }
+    }
+    throw new Error('osm');
   }
   function add(k, p) { if (!isFinite(p.lat) || !isFinite(p.lon)) return; (cand[k] = cand[k] || []).push({ lat: +p.lat, lon: +p.lon, n: String(p.n || '').slice(0, 80), tel: p.tel || '' }); }
   function near() { found = {}; Object.keys(cand).forEach(function (k) { cand[k].forEach(function (p) { var d = dist(pos, p); if (!found[k] || d < found[k].d) found[k] = { lat: p.lat, lon: p.lon, n: p.n, tel: p.tel, d: d }; }); }); }
@@ -94,7 +100,7 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
       function h(e) { if (e.origin !== o || e.source !== f.contentWindow || !e.data) return;
         if (e.data.type === 'app-ready' && !sent) { sent = true; f.contentWindow.postMessage({ type: 'app-find', id: 1, lat: pos.lat, lng: pos.lon }, o); }
         else if (e.data.type === 'app-res') end(e.data.poi || null); }
-      window.addEventListener('message', h); tm = setTimeout(function () { end(null); }, 30000);
+      window.addEventListener('message', h); tm = setTimeout(function () { end(null); }, 25000); setTimeout(function () { if (!sent) end(null); }, 8000);
       f.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.src = o + '/?bridge=1'; document.body.appendChild(f); });
   }
   function sort() { order = C.slice().sort(function (a, b) { var x = found[a.k], y = found[b.k]; return x && y ? x.d - y.d : x ? -1 : y ? 1 : 0; }); }
@@ -109,19 +115,27 @@ coiffeur:'M4 6a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0M4 18a2.500 2.500 0 105 0
     var c = mem().filter(function (c) { return dist(c.p, here) < 200; })[0];
     if (c) { cand = c.f; mid = c.p; done = true; busy = false; msg.textContent = ''; near(); paint(first); return; }
     if (first) { msg.textContent = t.wait; rue.classList.add('cherche'); show(); }
-    var miss = C.slice(), fail = false, n = {}, keepOld = old; cand = n;
+    var miss = C.slice(), fail = false, n = {}, fin = false; cand = n;
+    var upd = function () { if (g !== gen) return; near(); if (Object.keys(n).length) { msg.textContent = ''; rue.classList.remove('cherche'); } if (open) paint(first); };
+    if (!first) Object.keys(old).forEach(function (k) { n[k] = old[k].slice(); });
+    // secours : la liste embarquée remplit la rue si rien n'est arrivé au bout de 4 s, ou s'il manque des services à la fin
+    var spare = function () { return list().then(function (o) { if (g !== gen) return; Object.keys(o).forEach(function (k) { if (I[k]) o[k].forEach(function (p) { if (Math.abs(p.lat - here.lat) < .5 && dist(here, p) < 40000) add(k, p); }); }); upd(); }); };
+    var tm = setTimeout(function () { if (!fin) spare(); }, 4000);
+    // 1) les applications de Kieda  2) OpenStreetMap, à 1,5 puis 5 puis 18 km : comme dans Farhoum, mais en même temps
+    var apps = Promise.all(C.filter(function (s) { return s.app; }).map(function (s) { return app(s.app).then(function (r) { if (!r || g !== gen) return;
+      (Array.isArray(r.pois) && r.pois.length ? r.pois : [r]).forEach(function (q) { add(s.k, { lat: +q.lat, lon: +q.lng, n: q.name }); }); upd(); }, function () {}); }));
     for (var R of [1500, 5000, 18000]) { if (!miss.length) break;
-      try { var els = await osm('[out:json][timeout:25];(' + miss.map(function (s) { return 'nwr["' + s.tag[0] + '"="' + s.tag[1] + '"]' + (s.k === 'mosquee' ? '["religion"="muslim"]' : '') + '(around:' + R + ',' + here.lat + ',' + here.lon + ');'; }).join('') + ');out center tags;'); } catch (e) { fail = true; break; }
-      els.forEach(function (e) { var g = e.tags || {}, q = e.center || e; miss.forEach(function (s) { if (g[s.tag[0]] === s.tag[1]) add(s.k, { lat: q.lat, lon: q.lon, n: (L === 'ar' ? g['name:ar'] : g['name:fr']) || g.name, tel: g.phone || g['contact:phone'] || g['contact:mobile'] }); }); });
-      miss = miss.filter(function (s) { return !n[s.k]; });
-      if (first && open) { near(); paint(true); } }
-    busy = false; rue.classList.remove('cherche');
-    if (fail) { Object.keys(keepOld).forEach(function (k) { if (!n[k]) n[k] = keepOld[k]; }); near(); msg.textContent = first || !Object.keys(found).length ? t.net : ''; again.hidden = false; paint(first); return; }
-    mid = here; done = true; again.hidden = true; msg.textContent = ''; keep(here, n); near(); paint(first);
-    // ce qui manque : les applications de Kieda répondent en arrière-plan, la rue est déjà utilisable
-    if (open) miss.filter(function (s) { return s.app; }).forEach(function (s) { app(s.app).then(function (r) { if (!r || g !== gen) return;
-      (Array.isArray(r.pois) && r.pois.length ? r.pois : [r]).forEach(function (q) { add(s.k, { lat: +q.lat, lon: +q.lng, n: q.name }); }); keep(here, n); near(); paint(false); }); });
+      try { var els = await osm('[out:json][timeout:25];(' + miss.map(function (s) { return 'node["' + s.tag[0] + '"="' + s.tag[1] + '"]' + (s.k === 'mosquee' ? '["religion"="muslim"]' : '') + '(around:' + R + ',' + here.lat + ',' + here.lon + ');'; }).join('') + ');out body;'); } catch (e) { fail = true; break; }
+      var got = {}; els.forEach(function (e) { var t = e.tags || {}; miss.forEach(function (s) { if (t[s.tag[0]] === s.tag[1]) { got[s.k] = 1; add(s.k, { lat: e.lat, lon: e.lon, n: (L === 'ar' ? t['name:ar'] : t['name:fr']) || t.name, tel: t.phone || t['contact:phone'] || t['contact:mobile'] }); } }); });
+      miss = miss.filter(function (s) { return !got[s.k]; }); upd(); if (miss.length && R < 18000) await new Promise(function (r) { setTimeout(r, 1500); }); }
+    fin = true; clearTimeout(tm); await spare();
+    busy = false; rue.classList.remove('cherche'); mid = here; done = true;
+    var any = Object.keys(n).length; msg.textContent = any ? '' : t.net; again.hidden = !!any; if (any && !fail) keep(here, n); if (!any) mid = null; near(); if (open) paint(first);
+    apps.then(function () { if (any && !fail && g === gen) keep(here, n); });
   }
+  var lst = null;
+  function list() { return lst || (lst = fetch('lieux-tunisie.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+    var o = {}; Object.keys(j.f).forEach(function (k) { var a = 0, b = 0; o[k] = j.f[k].map(function (r) { a += r[0]; b += r[1]; return { lat: a / 1e5, lon: b / 1e5, n: (L === 'ar' && r[3]) || r[2] || r[3] || '', tel: r[4] || '' }; }); }); return o; }).catch(function () { lst = null; return {}; })); }
   function moved(p) { if (!open) return; pos = { lat: p.coords.latitude, lon: p.coords.longitude }; check(); }
   function check() {
     if (!open || !pos) return;

@@ -1,18 +1,18 @@
 /* Alami — 🚆 alarme train : Quitari tourne derrière la page ; quand elle sonne, Alami passe au rouge, sonne et vibre.
-   Éteinte au départ (Quitari pèse environ 17 Mo). Rien n'est enregistré : Quitari est ouverte avec « #cache=1 ».
+   Éteinte au départ. Charge la petite copie sans vidéos (0,5 Mo). Rien n'est enregistré : Quitari est ouverte avec « #cache=1 ».
    Marche seulement page ouverte et écran allumé. */
 (function () {
   'use strict';
   var URLQ = location.origin, KEY = 'alami-train', LOST = 12000;
   var lang = (window.AalamiLang && AalamiLang.info && AalamiLang.info.c) || document.documentElement.lang || 'fr'; lang = String(lang).slice(0, 2);
   var S = {
-    fr: { w: 'Environ 17 Mo : de préférence en Wi-Fi', t: '🚆 Quitari — alarme train', off: 'Éteint', on: 'Activer Quitari', stop: 'Arrêter Quitari', load: '⏳ Quitari démarre… pas encore protégé', ok: '✅ Quitari est actif', gps: '⚠️ Pas de GPS : pas protégé. Autorise la position.', lost: '⚠️ Quitari ne répond plus : pas protégé. Recharge la page.', al: '🚨 TRAIN !', go: 'Éloigne-toi de la voie maintenant', got: 'J’ai compris',
+    fr: { w: 'Sonne si un train approche', t: '🚆 Quitari — alarme train', off: 'Éteint', on: 'Activer Quitari', stop: 'Arrêter Quitari', load: '⏳ Quitari démarre… pas encore protégé', ok: '✅ Quitari est actif', gps: '⚠️ Pas de GPS : pas protégé. Autorise la position.', lost: '⚠️ Quitari ne répond plus : pas protégé. Recharge la page.', al: '🚨 TRAIN !', go: 'Éloigne-toi de la voie maintenant', got: 'J’ai compris',
       k: 'Garde la page ouverte et l’écran allumé.' },
-    ar: { w: 'حوالي 17 ميغا: يُفضّل الواي فاي', t: '🚆 قِطاري — إنذار القطار', off: 'متوقف', on: 'تشغيل قِطاري', stop: 'إيقاف قِطاري', load: '⏳ قِطاري يبدأ… لست محميًا بعد', ok: '✅ قِطاري يعمل', gps: '⚠️ لا يوجد GPS: لست محميًا. اسمح بالموقع.', lost: '⚠️ قِطاري لا يستجيب: لست محميًا. أعد تحميل الصفحة.', al: '🚨 قطار!', go: 'ابتعد عن السكة الآن', got: 'فهمت',
+    ar: { w: 'يرنّ إذا اقترب قطار', t: '🚆 قِطاري — إنذار القطار', off: 'متوقف', on: 'تشغيل قِطاري', stop: 'إيقاف قِطاري', load: '⏳ قِطاري يبدأ… لست محميًا بعد', ok: '✅ قِطاري يعمل', gps: '⚠️ لا يوجد GPS: لست محميًا. اسمح بالموقع.', lost: '⚠️ قِطاري لا يستجيب: لست محميًا. أعد تحميل الصفحة.', al: '🚨 قطار!', go: 'ابتعد عن السكة الآن', got: 'فهمت',
       k: 'أبقِ الصفحة مفتوحة والشاشة مضاءة.' },
-    en: { w: 'About 17 MB: Wi-Fi recommended', t: '🚆 Quitari — train alarm', off: 'Off', on: 'Turn on Quitari', stop: 'Turn off Quitari', load: '⏳ Quitari is starting… not protected yet', ok: '✅ Quitari is active', gps: '⚠️ No GPS: not protected. Allow location.', lost: '⚠️ Quitari stopped responding: not protected. Reload the page.', al: '🚨 TRAIN!', go: 'Move away from the track now', got: 'Understood',
+    en: { w: 'Rings if a train approaches', t: '🚆 Quitari — train alarm', off: 'Off', on: 'Turn on Quitari', stop: 'Turn off Quitari', load: '⏳ Quitari is starting… not protected yet', ok: '✅ Quitari is active', gps: '⚠️ No GPS: not protected. Allow location.', lost: '⚠️ Quitari stopped responding: not protected. Reload the page.', al: '🚨 TRAIN!', go: 'Move away from the track now', got: 'Understood',
       k: 'Keep the page open and the screen on.' },
-    zh: { w: '约 17 MB：建议使用 Wi-Fi', t: '🚆 Quitari — 火车警报', off: '已关闭', on: '开启 Quitari', stop: '关闭 Quitari', load: '⏳ Quitari 正在启动…尚未受保护', ok: '✅ Quitari 运行中', gps: '⚠️ 没有 GPS：未受保护。请允许定位。', lost: '⚠️ Quitari 无响应：未受保护。请重新加载页面。', al: '🚨 火车！', go: '立即远离铁轨', got: '知道了',
+    zh: { w: '火车接近时响铃', t: '🚆 Quitari — 火车警报', off: '已关闭', on: '开启 Quitari', stop: '关闭 Quitari', load: '⏳ Quitari 正在启动…尚未受保护', ok: '✅ Quitari 运行中', gps: '⚠️ 没有 GPS：未受保护。请允许定位。', lost: '⚠️ Quitari 无响应：未受保护。请重新加载页面。', al: '🚨 火车！', go: '立即远离铁轨', got: '知道了',
       k: '请保持页面打开、屏幕常亮。' }
   }, L = S[lang] || S.fr, rtl = lang === 'ar';
   function get() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
@@ -56,7 +56,7 @@
     fr = document.createElement('iframe'); fr.id = 'trainQ'; fr.title = 'Quitari'; fr.tabIndex = -1; fr.setAttribute('aria-hidden', 'true');
     fr.allow = 'geolocation; screen-wake-lock';      /* pas de son ici : c'est la sirène d'Alami qui sonne, une seule à la fois */
     fr.referrerPolicy = 'origin'; fr.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none';
-    fr.src = 'quitari/#cache=1'; document.body.appendChild(fr); paint();
+    fr.src = 'quitari/alarme.html#cache=1'; document.body.appendChild(fr); paint();
   }
   function stop() { set(false); if (fr) fr.remove(); fr = null; alarm = false; ackAt = 0; paint(); }
   al.children[3].onclick = function () { ackAt = Date.now(); paint(); };
