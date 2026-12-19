@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Alami statistiques</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
+#carte{height:420px;border-radius:10px;margin-top:12px;border:1px solid var(--line);z-index:0}
+.leaflet-popup-content a{font-weight:600}
 :root{color-scheme:light;--bg:#f4f5f8;--card:#fff;--ink:#141a2e;--mute:#5a627a;--line:#dde1ea;--bar:#2a5bc7;--err:#b3261e}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1322;--card:#181d30;--ink:#eef0f7;--mute:#a3abc2;--line:#2c334b;--bar:#6f97f0;--err:#ff9c92}}
 *{box-sizing:border-box}
@@ -47,6 +51,7 @@ th i{display:block;height:6px;border-radius:0 4px 4px 0;background:var(--bar);ma
 <div class="tuiles" id="tuiles"></div>
 <section><div class="tete"><h2>Connexions</h2><div class="seg" id="vue" role="group" aria-label="Période"><button data-v="j">Par jour</button><button data-v="s">Par semaine</button><button data-v="m">Par mois</button></div></div>
 <div class="plot" id="plot"></div><details><summary>Voir le tableau</summary><div id="tab"></div></details></section>
+<section><h2>📍 Carte des clients</h2><p class="note" id="cnote"></p><div id="carte"></div></section>
 <section><h2>Parties du site</h2><div id="parties"></div></section>
 <p class="note" id="note"></p>
 </div>
@@ -90,9 +95,28 @@ function dessiner(){const a=jour(),P={},S={};
   $('parties').innerHTML=ids.length?`<p class="top">La plus visitée : <b>${nom(ids[0])}</b></p><table><thead><tr><th>Partie</th><td>Connexions</td><td>Temps passé</td></tr></thead><tbody>`+ids.map(k=>`<tr><th scope="row">${nom(k)}<i style="width:${100*P[k]/P[ids[0]]}%"></i></th><td>${nf(P[k])}</td><td>${duree(S[k])}</td></tr>`).join('')+'</tbody></table>':'<p class="vide">Aucune visite enregistrée pour le moment.</p>';
   $('note').textContent=(L.length?'Comptage depuis le '+fmt(L[0].j,{day:'numeric',month:'long',year:'numeric'})+'. ':'')+'Heure de Tunis. Mise à jour automatique chaque minute.';
   $('msg').innerHTML='';$('tout').hidden=false}
+let MAP=null,COUCHE=null,cadre='';
+async function lirePos(kind){const out=[];
+  for(let o=0;;){const r=await fetch(`${REST}?kind=eq.${kind}&select=key,data&order=key.asc&limit=1000&offset=${o}`,{headers:{apikey:KEY},cache:'no-store'});
+    if(!r.ok)throw new Error('code '+r.status);const a=await r.json();if(!a.length)return out;o+=a.length;
+    for(const x of a){const d=x.data||{},la=Number(d.lat),lo=Number(d.lng);if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180)out.push({id:x.key,la,lo,acc:num(d.acc),t:d.t})}}}
+async function carte(k,t){
+  const LF=window.L;if(!LF||!LF.map){$('cnote').textContent='La carte ne peut pas se charger (pas de connexion à la bibliothèque de carte).';return}
+  let pts;try{pts=await lirePos(k==='stv'?'stv_pos':'t_stv_pos')}catch(e){$('cnote').textContent='Impossible de lire les positions ('+e.message+').';return}
+  if(t!==tour)return;
+  if(!MAP){MAP=LF.map('carte').setView([34,9.5],6);LF.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(MAP);COUCHE=LF.layerGroup().addTo(MAP)}
+  COUCHE.clearLayers();
+  const quand=v=>{const d=new Date(v);return isNaN(d)?'date inconnue':new Intl.DateTimeFormat('fr-FR',{timeZone:'Africa/Tunis',dateStyle:'medium',timeStyle:'short'}).format(d)};
+  for(const p of pts){
+    const it=`https://www.google.com/maps/dir/?api=1&destination=${p.la},${p.lo}`;
+    LF.marker([p.la,p.lo]).addTo(COUCHE).bindPopup(`<b>Appareil ${esc(p.id.slice(0,6))}</b><br>Dernière position : ${esc(quand(p.t))}<br>Précision : ${p.acc?'± '+nf(p.acc)+' m':'inconnue'}<br><a href="${it}" target="_blank" rel="noopener">🧭 Itinéraire</a>`);
+    if(p.acc&&p.acc<5000)LF.circle([p.la,p.lo],{radius:p.acc,weight:1,fillOpacity:.08}).addTo(COUCHE)}
+  $('cnote').textContent=pts.length?pl(pts.length,'client')+' avec une position. Touchez un point pour l’itinéraire.':'Aucune position reçue pour le moment.';
+  const sig=k+pts.length;if(pts.length&&sig!==cadre){cadre=sig;MAP.fitBounds(pts.map(p=>[p.la,p.lo]),{padding:[30,30],maxZoom:15})}
+  setTimeout(()=>MAP.invalidateSize(),0)}
 async function charger(){const t=++tour;
   try{let k=site,x;if(k)x=await lire(k);else{k='stv';x=await lire(k);if(!x.length){const y=await lire('t_stv');if(y.length){k='t_stv';x=y}}}
-    if(t!==tour)return;site=k;L=x;dessiner()}
+    if(t!==tour)return;site=k;L=x;dessiner();carte(k,t)}
   catch(e){if(t===tour)$('msg').innerHTML='<p class="err">Impossible de lire les statistiques ('+esc(e.message)+'). Nouvel essai dans une minute.</p>'}}
 $('vue').onclick=e=>{const b=e.target.closest('button');if(b){vue=b.dataset.v;graphe()}};
 $('site').onclick=e=>{const b=e.target.closest('button');if(b){site=b.dataset.k;charger()}};
